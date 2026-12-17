@@ -3,6 +3,7 @@ package com.animeExplorer.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -17,6 +18,8 @@ import androidx.compose.ui.unit.sp
 import com.animeExplorer.ui.animations.BounceAnimation
 import com.animeExplorer.ui.animations.FadeInAnimation
 import com.animeExplorer.util.AppConstants
+import kotlin.random.Random
+
 
 /**
  * Reusable error content component with modern design and animations.
@@ -39,7 +42,7 @@ fun ErrorContent(
         ) {
             FadeInAnimation(visible = true) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = if (Random.nextBoolean()) Icons.Default.Warning else Icons.Default.Error,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
                     tint = MaterialTheme.colorScheme.error
@@ -50,7 +53,7 @@ fun ErrorContent(
             
             FadeInAnimation(visible = true) {
                 Text(
-                    text = AppConstants.OOPS_MESSAGE,
+                    text = if (Random.nextBoolean()) AppConstants.OOPS_MESSAGE else AppConstants.OH_NO_MESSAGE,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error
