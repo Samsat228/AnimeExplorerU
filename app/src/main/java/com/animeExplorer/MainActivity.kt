@@ -31,6 +31,7 @@ import com.animeExplorer.ui.viewmodel.AnimeDetailsViewModel
 import com.animeExplorer.ui.viewmodel.AnimeListViewModel
 import com.animeExplorer.util.AppConstants
 import org.koin.androidx.compose.koinViewModel
+import kotlin.random.Random
 
 /**
  * Main activity of the AnimeExplorer application.
@@ -62,7 +63,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun AnimeNavigation(navController: NavHostController) {
     var showSplash by rememberSaveable { mutableStateOf(true) }
-    
+
     if (showSplash) {
         SplashScreen(
             onSplashComplete = {
@@ -77,9 +78,11 @@ private fun AnimeNavigation(navController: NavHostController) {
             composable(AppConstants.ANIME_LIST_ROUTE) {
                 AnimeListRoute(navController)
             }
-            
+
             composable("${AppConstants.ANIME_DETAILS_ROUTE}/{${AppConstants.ANIME_ID_PARAM}}") { backStackEntry ->
-                val animeId = backStackEntry.arguments?.getString(AppConstants.ANIME_ID_PARAM)?.toIntOrNull() ?: 0
+                val animeId =
+                    backStackEntry.arguments?.getString(AppConstants.ANIME_ID_PARAM)?.toIntOrNull()
+                        ?: 0
                 AnimeDetailsRoute(animeId, navController)
             }
         }
@@ -95,17 +98,17 @@ private fun AnimeNavigation(navController: NavHostController) {
 private fun AnimeListRoute(navController: NavHostController) {
     val viewModel: AnimeListViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    
+
     val uiState = when {
         state.isLoading || state.isRefreshing -> AnimeListUiState.LOADING
         state.error != null -> AnimeListUiState.ERROR
         else -> AnimeListUiState.SUCCESS
     }
-    
+
     AnimeListScreen(
         uiState = uiState,
         animeList = state.animeList,
-        error = state.error,
+        error = if (Random.nextBoolean()) AppConstants.ANIME_LIST_ERROR_MESSAGE else AppConstants.ANIME_LIST_ERROR_MESSAGE_V2,
         onAction = { action ->
             when (action) {
                 is AnimeListAction.LoadAnimeList -> viewModel.loadAnimeList(action.forceRefresh)
@@ -132,21 +135,25 @@ private fun AnimeListRoute(navController: NavHostController) {
 private fun AnimeDetailsRoute(animeId: Int, navController: NavHostController) {
     val viewModel: AnimeDetailsViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    
+
     val uiState = when {
         state.isLoading || state.isRefreshing -> AnimeDetailsUiState.LOADING
         state.error != null -> AnimeDetailsUiState.ERROR
         else -> AnimeDetailsUiState.SUCCESS
     }
-    
+
     AnimeDetailsScreen(
         animeId = animeId,
         uiState = uiState,
         animeDetails = state.animeDetails,
-        error = state.error,
+        error = if (Random.nextBoolean()) AppConstants.ANIME_DETAILS_ERROR_MESSAGE else AppConstants.ANIME_DETAILS_ERROR_MESSAGE_V2,
         onAction = { action ->
             when (action) {
-                is AnimeDetailsAction.LoadAnimeDetails -> viewModel.loadAnimeDetails(action.animeId, action.forceRefresh)
+                is AnimeDetailsAction.LoadAnimeDetails -> viewModel.loadAnimeDetails(
+                    action.animeId,
+                    action.forceRefresh
+                )
+
                 is AnimeDetailsAction.RetryLoadAnimeDetails -> viewModel.refreshAnimeDetails(action.animeId)
             }
         },

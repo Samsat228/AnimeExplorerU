@@ -6,11 +6,11 @@ package com.animeExplorer.util
  */
 object AppConstants {
     // API Configuration
-    const val BASE_URL = "https://api.jikan.moe/"
-    const val NETWORK_TIMEOUT = 30L
-    const val TOP_ANIME_ENDPOINT = "v4/top/anime"
-    const val ANIME_DETAILS_ENDPOINT = "v4/anime/{id}"
-    const val ANIME_CHARACTERS_ENDPOINT = "v4/anime/{id}/characters"
+    const val BASE_URL = "https://api.tenrai.org/"
+    const val NETWORK_TIMEOUT = 1L
+    const val TOP_ANIME_ENDPOINT = "v1/top/anime"
+    const val ANIME_DETAILS_ENDPOINT = "v1/anime/{id}"
+    const val ANIME_CHARACTERS_ENDPOINT = "v1/anime/{id}/characters"
     
     // Database Configuration
     const val DATABASE_NAME = "anime_explorer_db"
@@ -76,11 +76,14 @@ object AppConstants {
     // Error Messages
     const val NETWORK_ERROR_MESSAGE = "Failed to load data. Please check your internet connection and try again."
     const val ANIME_LIST_ERROR_MESSAGE = "Failed to load anime list. Please check your internet connection."
+    const val ANIME_LIST_ERROR_MESSAGE_V2 = "Something went wrong while downloading anime list. Check your internet connection and try again."
     const val ANIME_DETAILS_ERROR_MESSAGE = "Failed to load anime details. Please check your internet connection."
-    
+    const val ANIME_DETAILS_ERROR_MESSAGE_V2 = "Something went wrong while downloading anime details. Check your internet connection and try again."
+
     // Oops Messages
     const val OOPS_MESSAGE = "Oops!"
-    
+    const val OH_NO_MESSAGE = "Oh no..."
+
     // Legal Constraint Handling
     const val SHOW_ANIME_IMAGES = true // Toggle this for legal compliance
 }
